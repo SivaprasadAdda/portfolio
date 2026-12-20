@@ -3,674 +3,486 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Adda Siva Prasad — Python Backend & LLM Engineer</title>
-<meta name="claude:search" content="A personal developer portfolio for a Python backend and LLM engineer, styled like a dark terminal and tracing dashboard. Visitors read the about section, skills manifest, career timeline and expandable project case studies with animated pipelines. Also known as a resume website or developer portfolio.">
-<meta name="description" content="Adda Siva Prasad — Python backend and LLM engineer. REST APIs, SQL, prompt engineering, LLM evaluation and inference benchmarking.">
+<title>Adda Siva Prasad — Python Backend &amp; LLM Engineer</title>
+<meta name="claude:search" content="A personal portfolio for a Python backend and LLM engineer, in a quiet dark layout with a side menu. Visitors read an introduction with a photo, skills, a career timeline and project case studies. Also known as a developer portfolio or resume website.">
+<meta name="description" content="Adda Siva Prasad — Python developer in Hyderabad working on backend services, SQL, and LLM evaluation.">
 <meta property="og:title" content="Adda Siva Prasad — Python Backend & LLM Engineer">
-<meta property="og:description" content="Python backend · prompt engineering · LLM evaluation. Open to full-time roles.">
+<meta property="og:description" content="Python backend, SQL and LLM evaluation. Open to full-time roles.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#0a0c10; --bg2:#0f1218; --panel:#12161e; --line:#1f2530; --line2:#2a3240;
-    --text:#e6e9ef; --muted:#8a93a3; --dim:#5b6473;
-    --accent:#3ddc97; --accent-soft:rgba(61,220,151,.12);
-    --warn:#f5b041; --err:#ff6b6b;
-    --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-    --sans:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  :root {
+    --ground: #0a0b0d;
+    --raised: #0e1013;
+    --hair: #1b1d21;
+    --hair2: #272a2f;
+    --ink: #e8e4dd;
+    --ink2: #938f88;
+    --ink3: #5e5c57;
+    --a: #7aa9b5;
+    --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+    --disp: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    --rail: 240px;
   }
-  [data-accent="ion"]{--accent:#5cc8ff;--accent-soft:rgba(92,200,255,.12)}
-  [data-accent="copper"]{--accent:#ff9f5a;--accent-soft:rgba(255,159,90,.12)}
-  [data-accent="violet"]{--accent:#b69cff;--accent-soft:rgba(182,156,255,.12)}
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth;scroll-padding-top:72px}
-  body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;
-    background-image:radial-gradient(circle at 1px 1px,rgba(255,255,255,.035) 1px,transparent 0);background-size:22px 22px}
-  a{color:inherit;text-decoration:none}
-  ::selection{background:var(--accent);color:#000}
-  .skip{position:absolute;left:-999px;top:8px;background:var(--accent);color:#000;padding:6px 10px;font-family:var(--mono);font-size:12px;z-index:100}
-  .skip:focus{left:8px}
-  .mono{font-family:var(--mono)}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  * { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+  body { background: var(--ground); color: var(--ink); font: 13px/1.6 var(--mono); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  ::selection { background: var(--a); color: var(--ground); }
+  :focus-visible { outline: 1px solid var(--a); outline-offset: 3px; }
 
-  /* header */
-  header{position:sticky;top:0;z-index:50;backdrop-filter:blur(10px);background:rgba(10,12,16,.78);border-bottom:1px solid var(--line)}
-  .bar{display:flex;align-items:center;justify-content:space-between;height:56px;gap:16px}
-  .id{font-family:var(--mono);font-size:13px;color:var(--muted);white-space:nowrap}
-  .id b{color:var(--text);font-weight:500}
-  .id .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:8px;box-shadow:0 0 10px var(--accent);animation:pulse 2s infinite}
-  @keyframes pulse{50%{opacity:.35}}
-  nav.top{display:flex;gap:4px;font-family:var(--mono);font-size:12px}
-  nav.top a{padding:6px 10px;border-radius:6px;color:var(--muted)}
-  nav.top a:hover,nav.top a.on{color:var(--text);background:var(--panel)}
-  .tools{display:flex;gap:8px;align-items:center}
-  .kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--line2);border-radius:6px;padding:5px 9px;color:var(--muted);background:var(--bg2);cursor:pointer}
-  .kbd:hover{color:var(--text);border-color:var(--accent)}
-  .swatches{display:flex;gap:6px}
-  .sw{width:14px;height:14px;border-radius:50%;border:2px solid transparent;cursor:pointer}
-  .sw.on{border-color:var(--text)}
-  @media(max-width:860px){nav.top{display:none}}
+  .top { position: sticky; top: 0; z-index: 20; height: 50px; display: flex; align-items: center; justify-content: space-between;
+         padding: 0 28px; background: rgba(10,11,13,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--hair); }
+  .top .me { color: var(--ink); font-weight: 500; }
+  .top .me span { color: var(--ink3); margin-left: 12px; font-weight: 400; }
+  .top nav { display: flex; gap: 22px; align-items: center; }
+  .top nav a { color: var(--ink2); }
+  .top nav a:hover { color: var(--ink); }
+  .top nav a.cv { color: var(--a); border-bottom: 1px solid currentColor; }
 
-  /* sections */
-  section{padding:88px 0 24px}
-  .eyebrow{font-family:var(--mono);font-size:12px;color:var(--dim);display:flex;align-items:center;gap:10px;margin-bottom:10px}
-  .eyebrow .n{color:var(--accent)}
-  .eyebrow::after{content:"";flex:1;height:1px;background:var(--line)}
-  h2{font-family:var(--mono);font-size:22px;font-weight:500;margin-bottom:28px}
-  h2 .k{color:var(--accent)}
-  h2 .c{color:var(--dim);font-size:14px;margin-left:10px}
+  .shell { display: grid; grid-template-columns: var(--rail) minmax(0, 1fr); }
+  .rail { position: sticky; top: 50px; height: calc(100vh - 50px); border-right: 1px solid var(--hair); padding: 44px 26px; }
+  .rail h6 { font: 400 10.5px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink3); margin-bottom: 16px; }
+  .rail ol { list-style: none; border-left: 1px solid var(--hair2); }
+  .rail li a { display: block; padding: 6px 0 6px 14px; color: var(--ink2); border-left: 2px solid transparent; margin-left: -1.5px; }
+  .rail li a:hover { color: var(--ink); }
+  .rail li a.on { color: var(--ink); border-left-color: var(--a); }
+  .rail li a i { font-style: normal; color: var(--ink3); margin-right: 10px; }
+  .rail li a.on i { color: var(--a); }
+  .rail dl { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--hair); display: grid; grid-template-columns: auto 1fr; gap: 8px 12px; font-size: 12px; }
+  .rail dt { color: var(--ink3); }
+  .rail dd { text-align: right; color: var(--ink2); }
+  main { padding: 0 64px 40px; max-width: 980px; }
+  @media (max-width: 900px) {
+    .shell { grid-template-columns: 1fr; }
+    .rail { display: none; }
+    main { padding: 0 20px 40px; }
+    .top { padding: 0 20px; }
+    .top nav a:not(.cv) { display: none; }
+    .top .me { white-space: nowrap; }
+    .top .me span { display: none; }
+  }
 
-  /* hero */
-  .hero{padding:72px 0 20px}
-  .prompt{font-family:var(--mono);font-size:13px;color:var(--muted);margin-bottom:22px}
-  .prompt .u{color:var(--accent)}
-  .cursor{display:inline-block;width:8px;height:15px;background:var(--accent);vertical-align:-2px;animation:blink 1s steps(1) infinite}
-  @keyframes blink{50%{opacity:0}}
-  .hero h1{font-size:clamp(34px,5.6vw,60px);line-height:1.05;letter-spacing:-.03em;font-weight:800;max-width:900px}
-  .hero h1 .g{color:var(--accent)}
-  .hero p.sub{color:var(--muted);font-size:18px;max-width:680px;margin-top:18px}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
-  .chip{font-family:var(--mono);font-size:12px;border:1px solid var(--line2);border-radius:999px;padding:5px 12px;color:var(--muted);background:var(--bg2)}
-  .chip b{color:var(--text);font-weight:500}
-  .chip.live{border-color:var(--accent);color:var(--accent)}
-  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-  .btn{font-family:var(--mono);font-size:13px;padding:11px 18px;border-radius:8px;border:1px solid var(--line2);display:inline-flex;gap:8px;align-items:center;transition:.15s}
-  .btn:hover{border-color:var(--accent);color:var(--accent)}
-  .btn.primary{background:var(--accent);color:#06110c;border-color:var(--accent);font-weight:700}
-  .btn.primary:hover{filter:brightness(1.1);color:#06110c}
+  section { padding: 80px 0 8px; }
+  .label { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink3); margin-bottom: 26px; display: flex; gap: 14px; align-items: center; }
+  .label::after { content: ""; flex: 1; height: 1px; background: var(--hair); }
+  h2 { font: 600 26px/1.25 var(--disp); letter-spacing: -.02em; margin-bottom: 20px; }
+  .prose p { font: 17px/1.7 var(--disp); color: var(--ink2); margin-bottom: 18px; max-width: 640px; }
+  .prose p.lead { color: var(--ink); }
+  .prose b { color: var(--ink); font-weight: 500; }
 
-  /* trace map */
-  .trace{margin-top:48px;border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden}
-  .trace-h{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--dim);padding:10px 16px;border-bottom:1px solid var(--line);background:var(--bg2)}
-  .span{display:grid;grid-template-columns:44px 210px 1fr 70px;align-items:center;gap:12px;padding:9px 16px;font-family:var(--mono);font-size:12.5px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .15s}
-  .span:last-child{border-bottom:0}
-  .span:hover{background:var(--accent-soft)}
-  .span .i{color:var(--dim)} .span .nm{color:var(--text)} .span .ms{color:var(--muted);text-align:right}
-  .track{position:relative;height:8px;background:var(--bg2);border-radius:4px}
-  .track i{position:absolute;top:0;height:100%;border-radius:4px;background:var(--accent);opacity:.85;transform-origin:left;transform:scaleX(0);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
-  .trace.go .track i{transform:scaleX(1)}
-  @media(max-width:640px){.span{grid-template-columns:30px 1fr 56px}.span .track{display:none}}
+  .hero { padding-top: 96px; }
+  .hero h1 { font: 700 clamp(34px, 4.4vw, 50px)/1.08 var(--disp); letter-spacing: -.025em; max-width: 720px; }
+  .hero h1 em { font-style: normal; color: var(--a); }
+  .hero .sub { font: 18px/1.6 var(--disp); color: var(--ink2); margin-top: 24px; max-width: 620px; }
+  .facts { margin-top: 28px; color: var(--ink3); line-height: 2; }
+  .facts span { color: var(--ink2); }
+  .facts .sep { color: var(--hair2); margin: 0 10px; }
+  .facts .open { color: var(--a); }
+  .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+  .btn { display: inline-block; padding: 10px 16px; border: 1px solid var(--hair2); color: var(--ink2); transition: border-color .2s, color .2s; }
+  .btn:hover { color: var(--ink); border-color: var(--ink3); }
+  .btn.main { color: var(--ink); border-color: var(--a); }
 
-  /* about */
-  .about{display:grid;grid-template-columns:1.4fr 1fr;gap:40px}
-  .about p{color:#c5cbd6;margin-bottom:14px;font-size:16px}
-  .about p strong{color:var(--text)}
-  .kv{border:1px solid var(--line);border-radius:12px;background:var(--panel);font-family:var(--mono);font-size:13px}
-  .kv div{display:flex;justify-content:space-between;gap:12px;padding:11px 16px;border-bottom:1px solid var(--line)}
-  .kv div:last-child{border-bottom:0}
-  .kv span:first-child{color:var(--dim)} .kv span:last-child{text-align:right}
-  @media(max-width:800px){.about{grid-template-columns:1fr}}
+  .about { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 44px; align-items: start; }
+  .photo { position: relative; aspect-ratio: 4 / 5; border: 1px solid var(--hair2); background: var(--raised); overflow: hidden; }
+  .photo img { position: relative; width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1) contrast(1.05) brightness(.92); transition: filter .4s; }
+  .photo::after { content: ""; position: absolute; inset: 0; background: var(--a); mix-blend-mode: color; opacity: .55; transition: opacity .4s; pointer-events: none; }
+  .photo.natural img { filter: none; }
+  .photo.natural::after { opacity: 0; }
+  .photo .initials { position: absolute; inset: 0; display: grid; place-items: center; font: 600 54px var(--disp); color: var(--ink3); letter-spacing: -.02em; }
+  .photo-toggle { display: flex; gap: 6px; margin-top: 10px; }
+  .photo-toggle button { font: 11px var(--mono); background: none; color: var(--ink3); border: 1px solid var(--hair2); padding: 4px 10px; cursor: pointer; }
+  .photo-toggle button.on { color: var(--a); border-color: var(--a); }
+  .rows { border-top: 1px solid var(--hair); margin-top: 40px; }
+  .rows div { display: flex; justify-content: space-between; gap: 20px; padding: 13px 0; border-bottom: 1px solid var(--hair); }
+  .rows dt { color: var(--ink3); }
+  .rows dd { color: var(--ink2); text-align: right; }
+  .rows dd.hl { color: var(--a); }
+  @media (max-width: 720px) { .about { grid-template-columns: 1fr; } .photo-wrap { max-width: 220px; } }
 
-  /* skills manifest */
-  .manifest{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:22px 24px;font-family:var(--mono);font-size:13px}
-  .manifest .row{display:grid;grid-template-columns:190px 1fr;gap:16px;padding:10px 0;border-bottom:1px dashed var(--line)}
-  .manifest .row:last-child{border-bottom:0}
-  .manifest .key{color:var(--muted)} .manifest .key::before{content:'"';color:var(--dim)} .manifest .key::after{content:'":';color:var(--dim)}
-  .tags{display:flex;flex-wrap:wrap;gap:6px}
-  .tag{font-family:var(--mono);font-size:12px;padding:3px 9px;border-radius:6px;border:1px solid var(--line2);color:var(--muted);background:var(--bg2)}
-  .row.core .tag{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 40%,transparent);background:var(--accent-soft)}
-  @media(max-width:640px){.manifest .row{grid-template-columns:1fr;gap:6px}}
+  .skills > div { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 20px; padding: 15px 0; border-bottom: 1px solid var(--hair); }
+  .skills > div:first-child { border-top: 1px solid var(--hair); }
+  .skills dt { color: var(--ink3); }
+  .skills dd { color: var(--ink2); }
+  .skills dd b { color: var(--ink); font-weight: 400; }
+  @media (max-width: 640px) { .skills > div { grid-template-columns: 1fr; gap: 4px; } }
 
-  /* timeline */
-  .gantt{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:18px 20px 8px;margin-bottom:26px}
-  .axis{display:grid;grid-template-columns:170px 1fr;font-family:var(--mono);font-size:11px;color:var(--dim);margin-bottom:8px}
-  .axis .ticks{display:flex;justify-content:space-between}
-  .g-row{display:grid;grid-template-columns:170px 1fr;align-items:center;gap:0;padding:7px 0;font-family:var(--mono);font-size:12px}
-  .g-row .lbl{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:10px}
-  .g-track{position:relative;height:18px;background:var(--bg2);border-radius:4px}
-  .g-bar{position:absolute;top:0;height:100%;border-radius:4px;background:var(--accent);opacity:.9}
-  .g-bar.live{background:linear-gradient(90deg,var(--accent),transparent)}
-  .g-bar.alt{background:var(--line2)}
-  @media(max-width:640px){.axis,.g-row{grid-template-columns:100px 1fr}}
+  .job { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 28px; padding: 26px 0; border-bottom: 1px solid var(--hair); }
+  .job:first-of-type { border-top: 1px solid var(--hair); }
+  .job .when { color: var(--ink3); }
+  .job .when span { display: block; color: var(--ink2); margin-top: 2px; }
+  .job h3 { font: 600 18px/1.3 var(--disp); }
+  .job h3 small { font-weight: 400; color: var(--ink2); font-size: 18px; }
+  .job ul { list-style: none; margin-top: 10px; }
+  .job li { font: 15px/1.65 var(--disp); color: var(--ink2); padding-left: 16px; position: relative; margin-bottom: 4px; }
+  .job li::before { content: "–"; position: absolute; left: 0; color: var(--ink3); }
+  .span-bar { position: relative; height: 4px; margin: 14px 0 12px; max-width: 520px; border-left: 1px solid var(--hair2); border-right: 1px solid var(--hair2);
+              background: repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), var(--hair) calc(25% - 1px) 25%); }
+  .span-bar i { position: absolute; top: 0; height: 100%; background: var(--a); opacity: .7; }
+  .tags { color: var(--ink3); font-size: 12px; }
+  @media (max-width: 640px) { .job { grid-template-columns: 1fr; gap: 8px; } }
 
-  .jobs{display:grid;gap:14px}
-  .job{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:20px 22px;transition:border-color .15s}
-  .job:hover{border-color:var(--line2)}
-  .job-h{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
-  .job h3{font-size:17px;font-weight:600}
-  .job h3 span{color:var(--accent)}
-  .job .when{font-family:var(--mono);font-size:12px;color:var(--dim)}
-  .job ul{margin:12px 0 12px 18px;color:#c5cbd6;font-size:14.5px}
-  .job li{margin-bottom:5px}
-  .job li::marker{color:var(--accent)}
-  .badge-now{font-family:var(--mono);font-size:10.5px;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 8px;margin-left:8px;vertical-align:2px}
+  .proj { border-bottom: 1px solid var(--hair); }
+  .proj:first-of-type { border-top: 1px solid var(--hair); }
+  .proj > button { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 16px; align-items: baseline; padding: 24px 0; }
+  .proj > button:focus-visible { outline: 1px solid var(--a); }
+  .proj .no { color: var(--ink3); }
+  .proj h3 { font: 600 19px/1.3 var(--disp); letter-spacing: -.01em; }
+  .proj .one { display: block; font: 15px/1.6 var(--disp); color: var(--ink2); margin-top: 6px; max-width: 640px; }
+  .proj .meta { display: block; color: var(--ink3); font-size: 12px; margin-top: 8px; }
+  .proj .tog { color: var(--ink3); font-size: 12px; }
+  .proj.open .tog { color: var(--a); }
+  .proj .body { display: none; padding: 0 0 30px 56px; }
+  .proj.open .body { display: block; }
+  .nums { display: flex; flex-wrap: wrap; gap: 36px; padding: 6px 0 24px; }
+  .nums div b { display: block; font: 600 24px var(--disp); color: var(--ink); letter-spacing: -.01em; }
+  .nums div span { font-size: 12px; color: var(--ink3); }
+  .steps { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--ink2); font-size: 12px; margin-bottom: 26px; }
+  .steps span { padding: 5px 10px; border: 1px solid var(--hair2); }
+  .steps i { font-style: normal; color: var(--ink3); }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+  .cols h4 { font: 400 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink3); margin-bottom: 10px; }
+  .cols li { font: 14.5px/1.65 var(--disp); color: var(--ink2); }
+  .cols ul { list-style: none; }
+  .cols li { padding-left: 16px; position: relative; margin-bottom: 8px; }
+  .cols li::before { content: "–"; position: absolute; left: 0; color: var(--ink3); }
+  .cols b { color: var(--ink); font-weight: 500; }
+  .proj .src { display: inline-block; margin-top: 18px; color: var(--a); border-bottom: 1px solid transparent; }
+  .proj .src:hover { border-bottom-color: currentColor; }
+  pre { font: 12px/1.7 var(--mono); color: var(--ink2); background: var(--raised); border: 1px solid var(--hair); padding: 16px 18px; overflow-x: auto; margin-bottom: 26px; }
+  pre .c { color: var(--ink3); } pre .k { color: var(--a); }
+  @media (max-width: 720px) { .proj .body { padding-left: 0; } .cols { grid-template-columns: 1fr; gap: 20px; } .proj > button { grid-template-columns: 28px minmax(0, 1fr); } .proj .tog { display: none; } }
 
-  /* projects */
-  .proj{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin-bottom:16px;overflow:hidden}
-  .proj-h{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 22px;cursor:pointer}
-  .proj-h:hover{background:rgba(255,255,255,.015)}
-  .proj h3{font-size:19px;font-weight:700;letter-spacing:-.01em}
-  .proj .kind{font-family:var(--mono);font-size:11.5px;color:var(--dim);margin-bottom:4px}
-  .proj .blurb{color:var(--muted);font-size:14.5px;margin-top:6px;max-width:720px}
-  .tog{font-family:var(--mono);font-size:12px;color:var(--muted);border:1px solid var(--line2);border-radius:6px;padding:5px 10px;white-space:nowrap}
-  .proj.open .tog{color:var(--accent);border-color:var(--accent)}
-  .proj-b{display:none;border-top:1px solid var(--line);padding:22px}
-  .proj.open .proj-b{display:block}
-  .metrics{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
-  .metric{border:1px solid var(--line2);border-radius:8px;padding:10px 14px;background:var(--bg2);min-width:130px}
-  .metric b{display:block;font-family:var(--mono);font-size:20px;color:var(--accent);font-weight:700}
-  .metric span{font-size:12px;color:var(--dim)}
-  .pipe-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-  .pipe-h .t{font-family:var(--mono);font-size:12px;color:var(--dim)}
-  .run{font-family:var(--mono);font-size:12px;background:transparent;color:var(--accent);border:1px solid var(--accent);border-radius:6px;padding:5px 12px;cursor:pointer}
-  .run:hover{background:var(--accent-soft)}
-  .run:disabled{opacity:.5;cursor:default}
-  .pipe{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:22px}
-  .node{border:1px solid var(--line2);border-radius:8px;padding:12px;background:var(--bg2);position:relative;transition:border-color .2s,box-shadow .2s}
-  .node .s{font-family:var(--mono);font-size:10.5px;color:var(--dim)}
-  .node .nn{font-family:var(--mono);font-size:13px;color:var(--text);margin:2px 0 6px}
-  .node .d{font-size:12px;color:var(--muted);line-height:1.45}
-  .node .pb{height:3px;background:var(--line);border-radius:2px;margin-top:10px;overflow:hidden}
-  .node .pb i{display:block;height:100%;width:0;background:var(--accent);transition:width .45s ease}
-  .node.lit{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent-soft),0 0 22px var(--accent-soft)}
-  .node.done .pb i{width:100%}
-  .how{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-  .how h4{font-family:var(--mono);font-size:12px;color:var(--accent);font-weight:500;margin-bottom:8px}
-  .how ul{margin-left:18px;color:#c5cbd6;font-size:14px}
-  .how li{margin-bottom:6px}
-  .how li::marker{color:var(--dim)}
-  .proj-f{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;margin-top:20px;padding-top:16px;border-top:1px dashed var(--line)}
-  .lnk{font-family:var(--mono);font-size:12.5px;color:var(--accent)}
-  .lnk:hover{text-decoration:underline}
-  @media(max-width:720px){.how{grid-template-columns:1fr}}
+  .edu { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 20px 0; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); }
+  .edu h3 { font: 600 18px var(--disp); }
+  .edu p { color: var(--ink2); margin-top: 4px; }
+  .edu .gpa { text-align: right; color: var(--ink3); }
+  .edu .gpa b { display: block; font: 600 22px var(--disp); color: var(--ink); }
+  .contact h2 { max-width: 560px; }
+  .contact .rows { margin-top: 30px; }
+  .contact .rows a:hover { color: var(--ink); }
+  footer { margin-top: 80px; padding: 22px 0; border-top: 1px solid var(--hair); color: var(--ink3); font-size: 12px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
 
-  /* code card */
-  .code{border:1px solid var(--line);border-radius:10px;background:#07090c;font-family:var(--mono);font-size:12.5px;line-height:1.7;padding:16px 18px;overflow:auto;color:#c5cbd6;margin-bottom:22px}
-  .code .c{color:var(--dim)} .code .k{color:#c792ea} .code .s{color:#c3e88d} .code .f{color:var(--accent)} .code .n{color:#f78c6c}
-
-  /* focus grid */
-  .focus{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
-  .fcard{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:20px}
-  .fcard .ic{font-family:var(--mono);font-size:12px;color:var(--accent);margin-bottom:10px}
-  .fcard h3{font-size:16px;margin-bottom:6px}
-  .fcard p{font-size:14px;color:var(--muted)}
-
-  /* education */
-  .edu{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:20px 22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:center}
-  .edu h3{font-size:17px}
-  .edu p{color:var(--muted);font-size:14px}
-  .gpa{font-family:var(--mono);font-size:26px;color:var(--accent);font-weight:700;text-align:right}
-  .gpa small{display:block;font-size:11px;color:var(--dim);font-weight:400}
-
-  /* contact */
-  .contact{border:1px solid var(--line);border-radius:14px;background:linear-gradient(135deg,var(--panel),var(--bg2));padding:36px}
-  .contact h3{font-size:clamp(24px,3.5vw,34px);letter-spacing:-.02em;margin-bottom:10px}
-  .contact p{color:var(--muted);max-width:620px;margin-bottom:24px}
-  .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:26px}
-  .lrow{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line2);border-radius:8px;padding:12px 14px;font-family:var(--mono);font-size:13px;background:var(--bg)}
-  .lrow:hover{border-color:var(--accent)}
-  .lrow span:first-child{color:var(--dim)}
-  .lrow span:last-child{color:var(--text)}
-
-  footer{padding:40px 0 60px;font-family:var(--mono);font-size:12px;color:var(--dim);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-  footer .ok{color:var(--accent)}
-
-  /* palette */
-  .pal-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(3px);display:none;z-index:90;align-items:flex-start;justify-content:center;padding-top:14vh}
-  .pal-bg.on{display:flex}
-  .pal{width:min(560px,92vw);background:var(--panel);border:1px solid var(--line2);border-radius:12px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}
-  .pal input{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--text);font-family:var(--mono);font-size:14px;padding:16px 18px;outline:none}
-  .pal ul{list-style:none;max-height:320px;overflow:auto}
-  .pal li{padding:10px 18px;font-family:var(--mono);font-size:13px;color:var(--muted);display:flex;justify-content:space-between;cursor:pointer}
-  .pal li.sel{background:var(--accent-soft);color:var(--text)}
-  .pal li small{color:var(--dim)}
-
-  .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
-  .reveal.in{opacity:1;transform:none}
-  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.track i{transform:scaleX(1)}}
-  @media print{header,.pal-bg,.tools,.run{display:none!important}body{background:#fff;color:#000}.reveal{opacity:1;transform:none}.proj-b{display:block!important}}
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  @media print { .top, .rail { display: none; } .shell { display: block; } .proj .body { display: block; } body { background: #fff; color: #000; } }
 </style>
 </head>
-<body data-accent="signal">
-<a class="skip" href="#main">skip to content</a>
+<body>
 
-<header>
-  <div class="wrap bar">
-    <div class="id"><span class="dot"></span><b>siva@backend</b> ~/portfolio</div>
-    <nav class="top" aria-label="Sections">
-      <a href="#about">about</a><a href="#stack">stack</a><a href="#experience">experience</a><a href="#projects">projects</a><a href="#contact">contact</a>
-    </nav>
-    <div class="tools">
-      <div class="swatches" role="group" aria-label="Accent colour">
-        <span class="sw on" data-a="signal" style="background:#3ddc97" title="signal"></span>
-        <span class="sw" data-a="ion" style="background:#5cc8ff" title="ion"></span>
-        <span class="sw" data-a="copper" style="background:#ff9f5a" title="copper"></span>
-        <span class="sw" data-a="violet" style="background:#b69cff" title="violet"></span>
-      </div>
-      <button class="kbd" id="palBtn" aria-label="Open command palette">⌘K</button>
-    </div>
-  </div>
+<header class="top">
+  <a class="me" href="#intro">adda siva prasad<span>/ hyderabad</span></a>
+  <nav aria-label="Primary">
+    <a href="#about">about</a>
+    <a href="#work">experience</a>
+    <a href="#projects">projects</a>
+    <a href="#contact">contact</a>
+    <a class="cv" href="resume.pdf" target="_blank" rel="noopener">resume.pdf</a>
+  </nav>
 </header>
 
-<main id="main" class="wrap">
+<div class="shell">
+  <aside class="rail" aria-label="Sections">
+    <h6>Contents</h6>
+    <ol>
+      <li><a href="#intro"><i>00</i>intro</a></li>
+      <li><a href="#about"><i>01</i>about</a></li>
+      <li><a href="#skills"><i>02</i>skills</a></li>
+      <li><a href="#work"><i>03</i>experience</a></li>
+      <li><a href="#projects"><i>04</i>projects</a></li>
+      <li><a href="#education"><i>05</i>education</a></li>
+      <li><a href="#contact"><i>06</i>contact</a></li>
+    </ol>
+    <dl>
+      <dt>focus</dt><dd>python · llm eval</dd>
+      <dt>based</dt><dd>hyderabad</dd>
+      <dt>status</dt><dd>open to work</dd>
+    </dl>
+  </aside>
 
-  <!-- 00 HERO -->
-  <section class="hero" id="top">
-    <div class="prompt"><span class="u">siva@backend</span>:~$ whoami <span class="cursor"></span></div>
-    <h1>I build <span class="g">Python backends</span> and <span class="g">LLM systems</span> — APIs, prompts and evaluations that hold up in production.</h1>
-    <p class="sub">Python engineer working where backend meets AI: REST APIs, SQL and automation from Accenture, plus a year of prompt engineering, LLM evaluation and model training for global AI labs.</p>
-    <div class="chips">
-      <span class="chip live">● open to full-time roles</span>
-      <span class="chip">backend <b>Python · REST APIs · SQL</b></span>
-      <span class="chip">ai <b>prompt engineering · LLM eval</b></span>
-      <span class="chip">based in <b>Hyderabad, IN</b></span>
-    </div>
-    <div class="cta">
-      <a class="btn primary" href="#projects">view projects →</a>
-      <a class="btn" href="resume.pdf" target="_blank" rel="noopener">download resume ↓</a>
-      <a class="btn" href="mailto:sivaprasadadda@gmail.com">email me</a>
-    </div>
+  <main id="main">
 
-    <div class="trace" id="trace" aria-label="Section map">
-      <div class="trace-h"><span>trace_id: siva-0001 · 7 spans</span><span>click a span to jump</span></div>
-      <div class="span" data-go="about"><span class="i">01</span><span class="nm">resolve.identity</span><span class="track"><i style="left:0;width:14%"></i></span><span class="ms">about</span></div>
-      <div class="span" data-go="stack"><span class="i">02</span><span class="nm">load.dependencies</span><span class="track"><i style="left:10%;width:22%"></i></span><span class="ms">stack</span></div>
-      <div class="span" data-go="experience"><span class="i">03</span><span class="nm">replay.history</span><span class="track"><i style="left:26%;width:30%"></i></span><span class="ms">4 roles</span></div>
-      <div class="span" data-go="projects"><span class="i">04</span><span class="nm">execute.projects</span><span class="track"><i style="left:48%;width:26%"></i></span><span class="ms">3 builds</span></div>
-      <div class="span" data-go="focus"><span class="i">05</span><span class="nm">serve.capabilities</span><span class="track"><i style="left:66%;width:16%"></i></span><span class="ms">what I do</span></div>
-      <div class="span" data-go="education"><span class="i">06</span><span class="nm">verify.education</span><span class="track"><i style="left:78%;width:10%"></i></span><span class="ms">B.Tech</span></div>
-      <div class="span" data-go="contact"><span class="i">07</span><span class="nm">open.connection</span><span class="track"><i style="left:86%;width:14%"></i></span><span class="ms">contact</span></div>
-    </div>
-  </section>
-
-  <!-- 01 ABOUT -->
-  <section id="about" class="reveal">
-    <div class="eyebrow"><span class="n">01</span> resolve.identity</div>
-    <h2><span class="k">about</span>()<span class="c">// the short version</span></h2>
-    <div class="about">
-      <div>
-        <p>I'm <strong>Adda Siva Prasad</strong>, an engineer who likes the part of software most people never see: the <strong>APIs, the data layer, and the scripts</strong> that keep everything moving.</p>
-        <p>At <strong>Accenture</strong> I wrote Python automation and SQL to clean, transform and validate SAP vendor data across three release cycles. Since then I've worked deep inside the AI stack — at <strong>Amazon</strong> on AI operations, at <strong>Innodata</strong> evaluating LLM outputs, and as a <strong>freelance AI trainer</strong> for global AI labs.</p>
-        <p>On my own time I build backend services and benchmarks — a Flask-based resume screening API and a multilingual LLM inference benchmark that measures latency, throughput and safety across English, Telugu and code-switched prompts.</p>
-        <p>I'm looking for a <strong>full-time role in Python backend, prompt engineering or LLM evaluation</strong> — anywhere reliability, clean data and measurable model quality matter.</p>
-      </div>
-      <div class="kv">
-        <div><span>roles</span><span>Python Backend · Prompt / LLM Engineer</span></div>
-        <div><span>languages</span><span>Python · SQL · C++ · Java</span></div>
-        <div><span>backend</span><span>Flask · REST APIs</span></div>
-        <div><span>ai/llm</span><span>prompting · eval · inference</span></div>
-        <div><span>experience</span><span>~2 yrs, 4 companies</span></div>
-        <div><span>education</span><span>B.Tech ECE · 8.03 CGPA</span></div>
-        <div><span>location</span><span>Hyderabad, India</span></div>
-        <div><span>status</span><span style="color:var(--accent)">available</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 02 STACK -->
-  <section id="stack" class="reveal">
-    <div class="eyebrow"><span class="n">02</span> load.dependencies</div>
-    <h2><span class="k">requirements</span>.lock<span class="c">// highlighted = daily drivers</span></h2>
-    <div class="manifest">
-      <div class="row core"><span class="key">backend</span><div class="tags"><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">REST APIs</span><span class="tag">JSON / HTTP</span><span class="tag">unit testing</span></div></div>
-      <div class="row core"><span class="key">data</span><div class="tags"><span class="tag">SQL</span><span class="tag">joins & aggregations</span><span class="tag">data validation</span><span class="tag">Pandas</span><span class="tag">NumPy</span></div></div>
-      <div class="row core"><span class="key">prompt_engineering</span><div class="tags"><span class="tag">system prompts</span><span class="tag">few-shot</span><span class="tag">chain-of-thought</span><span class="tag">structured / JSON output</span><span class="tag">rubric-based evaluation</span><span class="tag">hallucination detection</span><span class="tag">RLHF / SFT data</span></div></div>
-      <div class="row core"><span class="key">automation</span><div class="tags"><span class="tag">Python scripting</span><span class="tag">ETL / data cleaning</span><span class="tag">report generation</span><span class="tag">SAP MM workflows</span></div></div>
-      <div class="row"><span class="key">llm_systems</span><div class="tags"><span class="tag">Ollama</span><span class="tag">Qwen3</span><span class="tag">LLM evaluation</span><span class="tag">inference benchmarking</span><span class="tag">tokenization</span><span class="tag">embeddings</span><span class="tag">KV caching</span><span class="tag">RLHF data</span></div></div>
-      <div class="row"><span class="key">ml</span><div class="tags"><span class="tag">PyTorch</span><span class="tag">Scikit-learn</span><span class="tag">spaCy</span><span class="tag">NLP</span><span class="tag">TF-IDF</span><span class="tag">Transformers</span></div></div>
-      <div class="row"><span class="key">tooling</span><div class="tags"><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Linux</span><span class="tag">VS Code</span><span class="tag">Jupyter</span><span class="tag">Matplotlib</span></div></div>
-      <div class="row"><span class="key">languages</span><div class="tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">C++</span><span class="tag">Java</span></div></div>
-    </div>
-  </section>
-
-  <!-- 03 EXPERIENCE -->
-  <section id="experience" class="reveal">
-    <div class="eyebrow"><span class="n">03</span> replay.history</div>
-    <h2><span class="k">git</span> log --career<span class="c">// newest first</span></h2>
-
-    <div class="gantt" aria-hidden="true">
-      <div class="axis"><span></span><div class="ticks"><span>Oct '24</span><span>Apr '25</span><span>Oct '25</span><span>Apr '26</span><span>now</span></div></div>
-      <!-- axis: Oct 2024 → Dec 2026 = 26 months; 1 month ≈ 3.846% -->
-      <div class="g-row"><span class="lbl">Freelance AI Trainer</span><div class="g-track"><span class="g-bar live" style="left:42%;width:58%"></span></div></div>
-      <div class="g-row"><span class="lbl">Innodata · AI/ML</span><div class="g-track"><span class="g-bar" style="left:53.8%;width:11.5%"></span></div></div>
-      <div class="g-row"><span class="lbl">Amazon · AI Assoc.</span><div class="g-track"><span class="g-bar" style="left:26.9%;width:26.9%"></span></div></div>
-      <div class="g-row"><span class="lbl">Accenture · ASE</span><div class="g-track"><span class="g-bar" style="left:0;width:19.2%"></span></div></div>
-    </div>
-
-    <div class="jobs">
-      <article class="job">
-        <div class="job-h"><h3>Freelance AI Trainer <span>@ Mercor · XConnect</span><span class="badge-now">current</span></h3><span class="when">2025 – Present · Remote</span></div>
-        <ul>
-          <li>Train and evaluate frontier LLMs for global AI labs — writing expert prompts, grading model responses and producing high-quality RLHF / SFT data.</li>
-          <li>Score outputs against detailed rubrics for correctness, reasoning, safety and instruction-following; write clear rationales that feed directly into model training.</li>
-          <li>Debug prompts and model behaviour: spot hallucinations, reasoning gaps and instruction-following failures, and explain exactly why a response fails.</li>
-          <li>Consistently rated for quality on paid, deadline-driven projects with strict acceptance criteria.</li>
-        </ul>
-        <div class="tags"><span class="tag">LLM evaluation</span><span class="tag">RLHF</span><span class="tag">prompt engineering</span><span class="tag">rubric design</span></div>
-      </article>
-      <article class="job">
-        <div class="job-h"><h3>AI/ML Analyst <span>@ Innodata Inc.</span></h3><span class="when">Dec 2025 – Feb 2026 · Hyderabad</span></div>
-        <ul>
-          <li>Evaluated LLM-generated responses and annotated text data for accuracy, consistency and guideline adherence.</li>
-          <li>Reviewed <b>500+ records daily</b>, flagged quality issues and escalated ambiguous model outputs.</li>
-          <li>Contributed to QA, structured evaluation workflows and operational reporting.</li>
-        </ul>
-        <div class="tags"><span class="tag">LLM eval</span><span class="tag">data quality</span><span class="tag">annotation</span></div>
-      </article>
-      <article class="job">
-        <div class="job-h"><h3>AI Associate <span>@ Amazon</span></h3><span class="when">May 2025 – Dec 2025 · Hyderabad</span></div>
-        <ul>
-          <li>Executed AI operations workflows, investigated exceptions and maintained data accuracy.</li>
-          <li>Processed <b>300+ transactions per shift</b> while meeting quality and service-level requirements.</li>
-          <li>Worked across teams to resolve process inconsistencies and improve operational reliability.</li>
-        </ul>
-        <div class="tags"><span class="tag">AI operations</span><span class="tag">exception handling</span><span class="tag">data accuracy</span></div>
-      </article>
-      <article class="job">
-        <div class="job-h"><h3>Associate Software Engineer <span>@ Accenture</span></h3><span class="when">Oct 2024 – Mar 2025 · Hyderabad</span></div>
-        <ul>
-          <li>Built <b>Python automation scripts</b> for data cleaning, processing and SAP-related workflows.</li>
-          <li>Wrote <b>SQL</b> joins, filters and aggregations to retrieve, transform and validate structured data.</li>
-          <li>Ran database validation and quality checks on SAP MM vendor records.</li>
-          <li>Generated operational reports with Python + SQL across <b>three release cycles</b>.</li>
-        </ul>
-        <div class="tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">SAP MM</span><span class="tag">automation</span></div>
-      </article>
-    </div>
-  </section>
-
-  <!-- 04 PROJECTS -->
-  <section id="projects" class="reveal">
-    <div class="eyebrow"><span class="n">04</span> execute.projects</div>
-    <h2><span class="k">projects</span>.run()<span class="c">// click to expand · hit ▶ to replay the pipeline</span></h2>
-
-    <article class="proj open">
-      <div class="proj-h">
-        <div>
-          <div class="kind">llm integration · prompt engineering · evals · fastapi</div>
-          <h3>LLM JSON Extraction &amp; Eval Harness</h3>
-          <p class="blurb">Turns messy job postings into schema-validated JSON with Gemini or Claude, then measures which model and prompt wins on field accuracy, hallucination rate, JSON validity, latency and tokens. Ships as a FastAPI service.</p>
-        </div>
-        <span class="tog">[ − ]</span>
-      </div>
-      <div class="proj-b">
-        <div class="metrics">
-          <div class="metric"><b>98.4%</b><span>best field accuracy</span></div>
-          <div class="metric"><b>−37%</b><span>hallucinations via guardrail prompt</span></div>
-          <div class="metric"><b>120</b><span>live LLM calls benchmarked</span></div>
-          <div class="metric"><b>18</b><span>offline pytest tests</span></div>
-        </div>
-        <div class="pipe-h"><span class="t">extraction + eval pipeline</span><button class="run">▶ run</button></div>
-        <div class="pipe">
-          <div class="node"><div class="s">01</div><div class="nn">build_prompt()</div><div class="d">zero-shot · few-shot · few-shot + guardrails</div><div class="pb"><i></i></div></div>
-          <div class="node"><div class="s">02</div><div class="nn">LLM JSON mode</div><div class="d">Gemini / Claude behind one provider interface</div><div class="pb"><i></i></div></div>
-          <div class="node"><div class="s">03</div><div class="nn">parse()</div><div class="d">Strip fences, json.loads, Pydantic validation</div><div class="pb"><i></i></div></div>
-          <div class="node"><div class="s">04</div><div class="nn">score()</div><div class="d">Per-field accuracy, skills F1, hallucinations</div><div class="pb"><i></i></div></div>
-          <div class="node"><div class="s">05</div><div class="nn">report()</div><div class="d">p50/p95 latency, tokens, cost, chart</div><div class="pb"><i></i></div></div>
-          <div class="node"><div class="s">06</div><div class="nn">POST /extract</div><div class="d">FastAPI endpoint, 502 on invalid output</div><div class="pb"><i></i></div></div>
-        </div>
-        <pre class="code"><span class="c"># same postings, every model x prompt, scored field by field</span>
-<span class="k">for</span> prov <span class="k">in</span> providers:            <span class="c"># gemini:..., claude:...</span>
-    <span class="k">for</span> variant <span class="k">in</span> VARIANTS:     <span class="c"># zero_shot, few_shot, few_shot_guarded</span>
-        <span class="k">for</span> doc <span class="k">in</span> docs:
-            out   = prov.<span class="f">complete</span>(*prompts.<span class="f">build</span>(variant, doc[<span class="s">"text"</span>]))
-            pred  = <span class="f">parse</span>(out.text)                 <span class="c"># JSON + Pydantic</span>
-            score = <span class="f">score_doc</span>(pred.data, doc[<span class="s">"gold"</span>])  <span class="c"># accuracy, hallucinations</span></pre>
-        <div class="how">
-          <div>
-            <h4>// how I built it</h4>
-            <ul>
-              <li>Defined a strict Pydantic schema (13 fields, enums, <code>extra="forbid"</code>) as the contract between the LLM and the backend.</li>
-              <li>Hand-labelled 20 tricky postings: LPA and hourly salaries, 4 currencies, recruiter-agency decoys, Hinglish, and vague posts with nothing to extract.</li>
-              <li>Wrote 3 prompt variants and a provider layer so Gemini and Claude are tested on identical inputs.</li>
-              <li>Scored every field separately and tracked hallucinations (filled-in values the posting never stated) and misses.</li>
-              <li>Wrapped the best setup in a FastAPI <code>POST /extract</code> service with request validation and tests.</li>
-            </ul>
-          </div>
-          <div>
-            <h4>// what I found</h4>
-            <ul>
-              <li><b>Rules beat examples:</b> few-shot alone didn't help (92.0% vs 92.3%); guardrail rules cut hallucinations from <b>25.7% to 16.2%</b> and lifted accuracy to <b>94.5%</b> at the same ~1s latency.</li>
-              <li><b>Hotspot found:</b> the small model guessed "full_time" when posts didn't say. Field-level scoring exposed it; salary normalisation (LPA, hourly, 4 currencies) scored 100%.</li>
-              <li><b>Speed vs quality:</b> a thinking model hit <b>98.4%</b> with 4.3% hallucinations but took 42s vs 0.8s, so it suits batch jobs and the lite model suits a real-time API.</li>
-            </ul>
-          </div>
-        </div>
-        <div class="proj-f">
-          <div class="tags"><span class="tag">Python</span><span class="tag">Gemini API</span><span class="tag">Claude API</span><span class="tag">Pydantic</span><span class="tag">FastAPI</span><span class="tag">JSON mode</span><span class="tag">few-shot</span><span class="tag">pytest</span></div>
-          <a class="lnk" href="https://github.com/SivaprasadAdda/llm-extraction-eval" target="_blank" rel="noopener">view source ↗</a>
-        </div>
-      </div>
-    </article>
-
-    <article class="proj">
-      <div class="proj-h">
-        <div>
-          <div class="kind">backend · nlp · rest api</div>
-          <h3>AI-Based Resume Screening API</h3>
-          <p class="blurb">A Flask REST service that parses resumes, extracts skills and entities, and ranks candidates against a job description with transparent, explainable scores.</p>
-        </div>
-        <span class="tog">[ + ]</span>
-      </div>
-      <div class="proj-b">
-        <div class="metrics">
-          <div class="metric"><b>REST</b><span>Flask API endpoints</span></div>
-          <div class="metric"><b>TF-IDF</b><span>+ cosine similarity</span></div>
-          <div class="metric"><b>NER</b><span>spaCy entity extraction</span></div>
-          <div class="metric"><b>tested</b><span>unit-tested modules</span></div>
-        </div>
-        <div class="pipe-h"><span class="t">request pipeline</span><button class="run">▶ run</button></div>
-        <div class="pipe">
-          <div class="node"><div class="s">01</div><div class="nn">POST /upload</div><div class="d">Accept PDF/DOCX resumes + job description</div><div class="pb"><i></i></div></div>
-          <div class="node"><div class="s">02</div><div class="nn">parse()</div><div class="d">Document processing → clean text</div><div class="pb"><i></i></div></div>
-          <div class="node"><div class="s">03</div><div class="nn">extract()</div><div class="d">spaCy NER + configurable skill matching</div><div class="pb"><i></i></div></div>
-          <div class="node"><div class="s">04</div><div class="nn">vectorize()</div><div class="d">TF-IDF vectors for resume & JD</div><div class="pb"><i></i></div></div>
-          <div class="node"><div class="s">05</div><div class="nn">score()</div><div class="d">Cosine similarity + weighted skill score</div><div class="pb"><i></i></div></div>
-          <div class="node"><div class="s">06</div><div class="nn">GET /rank</div><div class="d">JSON ranking with score breakdown</div><div class="pb"><i></i></div></div>
-        </div>
-        <pre class="code"><span class="c"># simplified scoring endpoint</span>
-<span class="k">@app.post</span>(<span class="s">"/api/rank"</span>)
-<span class="k">def</span> <span class="f">rank</span>():
-    jd = request.json[<span class="s">"job_description"</span>]
-    results = []
-    <span class="k">for</span> r <span class="k">in</span> load_resumes():
-        sim    = cosine_similarity(tfidf(jd), tfidf(r.text))
-        skills = match_skills(extract_entities(r.text), config.SKILLS)
-        results.append({<span class="s">"id"</span>: r.id, <span class="s">"score"</span>: <span class="n">0.6</span>*sim + <span class="n">0.4</span>*skills.ratio,
-                        <span class="s">"why"</span>: skills.matched})   <span class="c"># transparent, human-reviewable</span>
-    <span class="k">return</span> jsonify(sorted(results, key=<span class="k">lambda</span> x: -x[<span class="s">"score"</span>]))</pre>
-        <div class="how">
-          <div>
-            <h4>// how I built it</h4>
-            <ul>
-              <li>Designed the service as small, testable modules: parsing, extraction, vectorizing and scoring are separate units behind a thin Flask layer.</li>
-              <li>Used TF-IDF + cosine similarity for semantic overlap and spaCy NER for names, orgs and skills.</li>
-              <li>Made skill weights configurable so recruiters can tune scoring without code changes.</li>
-              <li>Wrote unit tests around each stage so the ranking stays predictable as rules change.</li>
-            </ul>
-          </div>
-          <div>
-            <h4>// engineering decisions</h4>
-            <ul>
-              <li><b>Explainability first</b> — every score returns the matched skills, so a human can review and override.</li>
-              <li><b>Stateless API</b> — easy to containerize and scale horizontally.</li>
-              <li><b>Human-in-the-loop</b> — the system assists screening, it doesn't make final decisions.</li>
-            </ul>
-          </div>
-        </div>
-        <div class="proj-f">
-          <div class="tags"><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">Scikit-learn</span><span class="tag">spaCy</span><span class="tag">REST</span><span class="tag">pytest</span></div>
-          <a class="lnk" href="https://github.com/SivaprasadAdda/AI-Resume-Screening" target="_blank" rel="noopener">view source ↗</a>
-        </div>
-      </div>
-    </article>
-
-    <article class="proj">
-      <div class="proj-h">
-        <div>
-          <div class="kind">llm systems · benchmarking · research</div>
-          <h3>Multilingual LLM Safety & Inference Benchmark</h3>
-          <p class="blurb">An automated pipeline that runs a local LLM through REST, measures latency and throughput, and compares quality and safety across English, Telugu and Telugu-English code-switched prompts.</p>
-        </div>
-        <span class="tog">[ + ]</span>
-      </div>
-      <div class="proj-b">
-        <div class="metrics">
-          <div class="metric"><b>60</b><span>prompts evaluated</span></div>
-          <div class="metric"><b>20</b><span>matched prompt groups</span></div>
-          <div class="metric"><b>3</b><span>language conditions</span></div>
-          <div class="metric"><b>3.68–5.17s</b><span>mean latency range</span></div>
-        </div>
-        <div class="pipe-h"><span class="t">benchmark pipeline</span><button class="run">▶ run</button></div>
-        <div class="pipe">
-          <div class="node"><div class="s">01</div><div class="nn">load_prompts()</div><div class="d">20 groups × EN / TE / code-switched</div><div class="pb"><i></i></div></div>
-          <div class="node"><div class="s">02</div><div class="nn">POST /api/generate</div><div class="d">Qwen3 via Ollama REST API</div><div class="pb"><i></i></div></div>
-          <div class="node"><div class="s">03</div><div class="nn">collect()</div><div class="d">Latency, in/out tokens, tokens/sec</div><div class="pb"><i></i></div></div>
-          <div class="node"><div class="s">04</div><div class="nn">grade()</div><div class="d">Quality, language adherence, safety</div><div class="pb"><i></i></div></div>
-          <div class="node"><div class="s">05</div><div class="nn">analyze()</div><div class="d">Pandas stats + Matplotlib charts</div><div class="pb"><i></i></div></div>
-          <div class="node"><div class="s">06</div><div class="nn">report.md</div><div class="d">Method, findings, limitations</div><div class="pb"><i></i></div></div>
-        </div>
-        <div class="how">
-          <div>
-            <h4>// how I built it</h4>
-            <ul>
-              <li>Wrote a Python harness that calls a locally-hosted Qwen3 model through Ollama's REST API — the same pattern as calling any internal inference service.</li>
-              <li>Logged per-request latency, input/output token counts and generation throughput into a structured dataset.</li>
-              <li>Graded all 60 responses for quality, language adherence and safety behaviour using a fixed rubric.</li>
-              <li>Analyzed results with Pandas and visualized them in Matplotlib.</li>
-            </ul>
-          </div>
-          <div>
-            <h4>// what I found</h4>
-            <ul>
-              <li>Mean request latency varied from <b>3.68s to 5.17s</b> across language conditions, even though token generation rates were fairly similar.</li>
-              <li>This points to tokenization and prompt length — not raw decode speed — as the main cost driver for low-resource languages.</li>
-              <li>Documented methodology, evaluation criteria and limitations so the study is reproducible.</li>
-            </ul>
-          </div>
-        </div>
-        <div class="proj-f">
-          <div class="tags"><span class="tag">Python</span><span class="tag">Ollama</span><span class="tag">Qwen3</span><span class="tag">REST</span><span class="tag">Pandas</span><span class="tag">Matplotlib</span></div>
-          <a class="lnk" href="https://github.com/SivaprasadAdda/multilingual-llm-safety-benchmark" target="_blank" rel="noopener">view source ↗</a>
-        </div>
-      </div>
-    </article>
-  </section>
-
-  <!-- 05 FOCUS -->
-  <section id="focus" class="reveal">
-    <div class="eyebrow"><span class="n">05</span> serve.capabilities</div>
-    <h2><span class="k">what</span> I bring<span class="c">// to backend & AI teams</span></h2>
-    <div class="focus">
-      <div class="fcard"><div class="ic">&gt; api/</div><h3>REST API development</h3><p>Python services with clean endpoints, structured JSON, input validation and unit tests.</p></div>
-      <div class="fcard"><div class="ic">&gt; sql/</div><h3>Data & SQL</h3><p>Joins, aggregations and validation checks on real enterprise data (SAP MM at Accenture).</p></div>
-      <div class="fcard"><div class="ic">&gt; automation/</div><h3>Automation & pipelines</h3><p>Scripts that clean, transform and report on data so humans don't have to.</p></div>
-      <div class="fcard"><div class="ic">&gt; prompts/</div><h3>Prompt engineering</h3><p>System prompts, few-shot and chain-of-thought designs, debugged against real model failures.</p></div>
-      <div class="fcard"><div class="ic">&gt; eval/</div><h3>LLM evaluation</h3><p>Rubrics, grading and benchmarks for accuracy, latency, tokens, language and safety.</p></div>
-    </div>
-  </section>
-
-  <!-- 06 EDUCATION -->
-  <section id="education" class="reveal">
-    <div class="eyebrow"><span class="n">06</span> verify.education</div>
-    <h2><span class="k">education</span><span class="c">// 2020 – 2024</span></h2>
-    <div class="edu">
-      <div>
-        <h3>B.Tech — Electronics & Communication Engineering</h3>
-        <p>Aditya Institute of Technology and Management, Tekkali · 2020 – 2024</p>
-      </div>
-      <div class="gpa">8.03<small>CGPA / 10</small></div>
-    </div>
-  </section>
-
-  <!-- 07 CONTACT -->
-  <section id="contact" class="reveal">
-    <div class="eyebrow"><span class="n">07</span> open.connection</div>
-    <div class="contact">
-      <h3>Hiring for backend or LLM work? Let's talk.</h3>
-      <p>I'm open to full-time Python backend, prompt engineering, LLM evaluation and AI-platform roles — on-site in Hyderabad or remote. I usually reply within a day.</p>
-      <div class="cta" style="margin-top:0">
-        <a class="btn primary" href="mailto:sivaprasadadda@gmail.com?subject=Opportunity%20for%20Siva%20Prasad">send an email →</a>
-        <a class="btn" href="resume.pdf" target="_blank" rel="noopener">resume.pdf ↓</a>
-      </div>
+    <section class="hero" id="intro">
+      <h1>I write Python services and test how <em>language models</em> behave with real data.</h1>
+      <p class="sub">Backend and SQL work at Accenture, AI operations at Amazon, LLM evaluation at Innodata, and a year of freelance model training. Looking for a full-time role in Python backend or LLM engineering.</p>
+      <p class="facts">
+        <span>python</span> · <span>sql</span> · <span>fastapi</span><span class="sep">|</span>b.tech ece · 8.03 cgpa<span class="sep">|</span>4 roles since 2024<span class="sep">|</span><span class="open">open to full-time roles</span>
+      </p>
       <div class="links">
-        <a class="lrow" href="mailto:sivaprasadadda@gmail.com"><span>email</span><span>sivaprasadadda@gmail.com</span></a>
-        <a class="lrow" href="https://github.com/SivaprasadAdda" target="_blank" rel="noopener"><span>github</span><span>SivaprasadAdda ↗</span></a>
-        <a class="lrow" href="https://www.linkedin.com/in/shiva-prasad-adda-39696a207" target="_blank" rel="noopener"><span>linkedin</span><span>shiva-prasad-adda ↗</span></a>
+        <a class="btn main" href="#projects">See projects</a>
+        <a class="btn" href="resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+        <a class="btn" href="https://github.com/SivaprasadAdda" target="_blank" rel="noopener">GitHub</a>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <footer>
-    <span>siva@backend:~$ exit <span class="ok">0</span></span>
-    <span>trace complete · 7 spans · <span class="ok">0 errors</span> · © <span id="yr"></span> Adda Siva Prasad</span>
-  </footer>
-</main>
+    <section id="about">
+      <div class="label">01 · about</div>
+      <div class="about">
+        <div class="photo-wrap">
+          <div class="photo" id="photo">
+            <span class="initials" aria-hidden="true">SP</span>
+            <img src="photo.jpg" alt="Adda Siva Prasad" onerror="this.remove(); document.querySelector('.photo-toggle').remove()">
+          </div>
+          <div class="photo-toggle">
+            <button type="button" class="on" data-m="tint">tinted</button>
+            <button type="button" data-m="natural">photo</button>
+          </div>
+        </div>
+        <div class="prose">
+          <p class="lead">Most of my work has been in the places nobody sees: the SQL that checks a vendor table is correct, the script that cleans a messy export, the review that catches a model saying something it shouldn't.</p>
+          <p>I started at <b>Accenture</b>, writing Python and SQL around SAP data. At <b>Amazon</b> and then <b>Innodata</b> I moved closer to AI, handling exceptions in AI workflows and reviewing hundreds of LLM responses a day against detailed guidelines.</p>
+          <p>For the past year I've also worked as a freelance AI trainer, writing prompts and grading model output for AI labs. That work made me curious about measuring models properly, so I started building my own evaluation tools in Python.</p>
+          <p>I'm now looking for a full-time role where I can write backend code and keep working with LLMs.</p>
+        </div>
+      </div>
+      <dl class="rows">
+        <div><dt>roles</dt><dd class="hl">python backend · llm / prompt engineering</dd></div>
+        <div><dt>languages</dt><dd>python · sql · c++ · java</dd></div>
+        <div><dt>education</dt><dd>b.tech ece · aditya institute of technology · 2024</dd></div>
+        <div><dt>based</dt><dd>hyderabad, india · open to remote</dd></div>
+      </dl>
+    </section>
 
-<!-- command palette -->
-<div class="pal-bg" id="pal" role="dialog" aria-modal="true" aria-label="Command palette">
-  <div class="pal">
-    <input id="palIn" placeholder="jump to… (type to filter, ↑↓, enter)" autocomplete="off">
-    <ul id="palList"></ul>
-  </div>
+    <section id="skills">
+      <div class="label">02 · skills</div>
+      <dl class="skills">
+        <div><dt>backend</dt><dd><b>Python</b>, <b>FastAPI</b>, Flask, Pydantic, REST APIs, pytest</dd></div>
+        <div><dt>data</dt><dd><b>SQL</b> (joins, aggregations, validation), Pandas, NumPy, Matplotlib</dd></div>
+        <div><dt>llm</dt><dd><b>Gemini and Claude APIs</b>, prompt design (few-shot, guardrails, JSON mode), LLM evaluation, Ollama, tokenization, embeddings</dd></div>
+        <div><dt>ml</dt><dd>PyTorch fundamentals, Scikit-learn, spaCy, NLP</dd></div>
+        <div><dt>tools</dt><dd>Git, GitHub, Linux, VS Code, Jupyter</dd></div>
+      </dl>
+    </section>
+
+    <section id="work">
+      <div class="label">03 · experience</div>
+
+      <article class="job">
+        <div class="when">2025 – present<span>Remote</span></div>
+        <div>
+          <h3>Freelance AI Trainer <small>— Mercor, XConnect</small></h3>
+          <div class="span-bar"><i style="left:42%;width:58%"></i></div>
+          <ul>
+            <li>Write prompts and grade model responses for AI labs, producing training and evaluation data.</li>
+            <li>Score outputs against detailed rubrics for correctness, reasoning, safety and instruction-following, with written rationales.</li>
+          </ul>
+          <p class="tags">llm evaluation · rlhf · prompt writing</p>
+        </div>
+      </article>
+
+      <article class="job">
+        <div class="when">dec 2025 – feb 2026<span>Innodata Inc.</span></div>
+        <div>
+          <h3>AI/ML Analyst <small>— Innodata</small></h3>
+          <div class="span-bar"><i style="left:53.8%;width:11.5%"></i></div>
+          <ul>
+            <li>Evaluated LLM-generated responses and annotated text data for accuracy, consistency and guideline adherence.</li>
+            <li>Reviewed 500+ records a day, flagged quality issues and escalated ambiguous model outputs.</li>
+          </ul>
+          <p class="tags">llm evaluation · data quality · annotation</p>
+        </div>
+      </article>
+
+      <article class="job">
+        <div class="when">may – dec 2025<span>Amazon</span></div>
+        <div>
+          <h3>AI Associate <small>— Amazon</small></h3>
+          <div class="span-bar"><i style="left:26.9%;width:26.9%"></i></div>
+          <ul>
+            <li>Ran AI operations workflows, investigated exceptions and kept data accurate.</li>
+            <li>Processed 300+ transactions per shift within quality and service targets.</li>
+          </ul>
+          <p class="tags">ai operations · exception handling</p>
+        </div>
+      </article>
+
+      <article class="job">
+        <div class="when">oct 2024 – mar 2025<span>Accenture</span></div>
+        <div>
+          <h3>Associate Software Engineer <small>— Accenture</small></h3>
+          <div class="span-bar"><i style="left:0;width:19.2%"></i></div>
+          <ul>
+            <li>Wrote Python automation for data cleaning, processing and SAP-related workflows.</li>
+            <li>Used SQL joins, filters and aggregations to retrieve, transform and validate structured data; ran quality checks on SAP MM vendor records.</li>
+            <li>Generated operational reports with Python and SQL across three release cycles.</li>
+          </ul>
+          <p class="tags">python · sql · sap mm</p>
+        </div>
+      </article>
+    </section>
+
+    <section id="projects">
+      <div class="label">04 · projects</div>
+
+      <article class="proj open">
+        <button type="button" aria-expanded="true">
+          <span class="no">01</span>
+          <span>
+            <h3>LLM JSON Extraction &amp; Evaluation Harness</h3>
+            <span class="one">Pulls structured, validated JSON out of messy job postings with Gemini or Claude, then compares prompts and models on accuracy, hallucinations and latency.</span>
+            <span class="meta">python · gemini · claude · pydantic · fastapi · pytest</span>
+          </span>
+          <span class="tog">close</span>
+        </button>
+        <div class="body">
+          <div class="nums">
+            <div><b>94.5%</b><span>field accuracy, lite model</span></div>
+            <div><b>25.7 → 16.2%</b><span>hallucinated fields</span></div>
+            <div><b>120</b><span>live API calls</span></div>
+            <div><b>18</b><span>unit tests</span></div>
+          </div>
+          <div class="steps"><span>prompt</span><i>→</i><span>llm (json mode)</span><i>→</i><span>parse + validate</span><i>→</i><span>score per field</span><i>→</i><span>report</span><i>→</i><span>POST /extract</span></div>
+          <div class="cols">
+            <div>
+              <h4>How I built it</h4>
+              <ul>
+                <li>Defined a strict Pydantic schema with 13 fields as the contract between the model and the backend.</li>
+                <li>Hand-labelled 20 difficult postings: LPA and hourly pay, four currencies, recruiter agencies, Hinglish, and vague posts with nothing to extract.</li>
+                <li>Wrote three prompt versions and a small provider layer so Gemini and Claude get identical inputs.</li>
+                <li>Scored each field separately and counted hallucinations: values the posting never stated.</li>
+              </ul>
+            </div>
+            <div>
+              <h4>What I found</h4>
+              <ul>
+                <li><b>Rules helped more than examples.</b> Few-shot examples alone didn't move accuracy; explicit rules cut hallucinations by about a third.</li>
+                <li>The small model kept guessing "full_time" when a post didn't say. Per-field scoring made that obvious.</li>
+                <li>A reasoning model reached <b>98.4%</b> but took 42 s per posting against under 1 s, so it suits batch work rather than a live API.</li>
+              </ul>
+            </div>
+          </div>
+          <a class="src" href="https://github.com/SivaprasadAdda/llm-extraction-eval" target="_blank" rel="noopener">source and results on GitHub ↗</a>
+        </div>
+      </article>
+
+      <article class="proj">
+        <button type="button" aria-expanded="false">
+          <span class="no">02</span>
+          <span>
+            <h3>Multilingual LLM Safety &amp; Inference Benchmark</h3>
+            <span class="one">A small study of how a local LLM handles English, Telugu and code-switched Telugu-English prompts: quality, safety and speed.</span>
+            <span class="meta">python · qwen3 · ollama · pandas · matplotlib</span>
+          </span>
+          <span class="tog">open</span>
+        </button>
+        <div class="body">
+          <div class="nums">
+            <div><b>60</b><span>prompts</span></div>
+            <div><b>20</b><span>matched groups</span></div>
+            <div><b>3</b><span>language conditions</span></div>
+            <div><b>3.68–5.17 s</b><span>mean latency range</span></div>
+          </div>
+          <div class="cols">
+            <div>
+              <h4>How I built it</h4>
+              <ul>
+                <li>Wrote a Python harness that calls Qwen3 through Ollama's REST API.</li>
+                <li>Logged latency, input and output tokens and throughput for every request.</li>
+                <li>Graded all 60 responses for quality, language adherence and safety with a fixed rubric.</li>
+              </ul>
+            </div>
+            <div>
+              <h4>What I found</h4>
+              <ul>
+                <li>Latency differed noticeably across languages even though generation speed was similar, which points to tokenization and prompt length.</li>
+                <li>Documented the method and its limits so the study can be repeated.</li>
+              </ul>
+            </div>
+          </div>
+          <a class="src" href="https://github.com/SivaprasadAdda/multilingual-llm-safety-benchmark" target="_blank" rel="noopener">source on GitHub ↗</a>
+        </div>
+      </article>
+
+      <article class="proj">
+        <button type="button" aria-expanded="false">
+          <span class="no">03</span>
+          <span>
+            <h3>AI-Based Resume Screening</h3>
+            <span class="one">A Flask API that parses resumes, extracts skills and ranks candidates against a job description, showing why each score was given.</span>
+            <span class="meta">python · flask · scikit-learn · spacy</span>
+          </span>
+          <span class="tog">open</span>
+        </button>
+        <div class="body">
+          <pre><span class="c"># each score comes back with its reasons, so a person can review it</span>
+sim    = cosine_similarity(tfidf(jd), tfidf(resume.text))
+skills = match_skills(extract_entities(resume.text), config.SKILLS)
+score  = <span class="k">0.6</span> * sim + <span class="k">0.4</span> * skills.ratio</pre>
+          <div class="cols">
+            <div>
+              <h4>How I built it</h4>
+              <ul>
+                <li>Split the service into parsing, extraction, vectorising and scoring modules behind a thin Flask layer.</li>
+                <li>Used TF-IDF and cosine similarity for overlap, and spaCy for names, organisations and skills.</li>
+                <li>Made skill weights configurable and covered each stage with unit tests.</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Design choices</h4>
+              <ul>
+                <li>Every score returns the matched skills, so screening stays reviewable by a person.</li>
+                <li>The API is stateless, which keeps it simple to deploy.</li>
+              </ul>
+            </div>
+          </div>
+          <a class="src" href="https://github.com/SivaprasadAdda/AI-Resume-Screening" target="_blank" rel="noopener">source on GitHub ↗</a>
+        </div>
+      </article>
+    </section>
+
+    <section id="education">
+      <div class="label">05 · education</div>
+      <div class="edu">
+        <div>
+          <h3>B.Tech, Electronics and Communication Engineering</h3>
+          <p>Aditya Institute of Technology and Management, Tekkali · 2020 – 2024</p>
+        </div>
+        <div class="gpa"><b>8.03</b>cgpa / 10</div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="label">06 · contact</div>
+      <h2>If you're hiring for Python backend or LLM work, I'd be glad to hear from you.</h2>
+      <div class="prose"><p>Email is the quickest way to reach me. I usually reply within a day.</p></div>
+      <dl class="rows">
+        <div><dt>email</dt><dd><a href="mailto:sivaprasadadda@gmail.com">sivaprasadadda@gmail.com</a></dd></div>
+        <div><dt>linkedin</dt><dd><a href="https://www.linkedin.com/in/shiva-prasad-adda-39696a207/" target="_blank" rel="noopener">shiva-prasad-adda ↗</a></dd></div>
+        <div><dt>github</dt><dd><a href="https://github.com/SivaprasadAdda" target="_blank" rel="noopener">SivaprasadAdda ↗</a></dd></div>
+        <div><dt>resume</dt><dd><a href="resume.pdf" target="_blank" rel="noopener">resume.pdf ↗</a></dd></div>
+      </dl>
+      <footer>
+        <span>© <span id="yr">2026</span> Adda Siva Prasad</span>
+        <span>Hyderabad, India</span>
+      </footer>
+    </section>
+
+  </main>
 </div>
 
 <script>
+{
   document.getElementById('yr').textContent = new Date().getFullYear();
 
-  // accent switcher (remembered)
-  const sws = document.querySelectorAll('.sw');
-  function setAccent(a){ document.body.dataset.accent=a; sws.forEach(s=>s.classList.toggle('on',s.dataset.a===a)); try{localStorage.setItem('accent',a)}catch(e){} }
-  sws.forEach(s=>s.onclick=()=>setAccent(s.dataset.a));
-  try{ const a=localStorage.getItem('accent'); if(a) setAccent(a);}catch(e){}
+  document.querySelectorAll('.proj > button').forEach(b => b.addEventListener('click', () => {
+    const p = b.parentElement, open = p.classList.toggle('open');
+    b.setAttribute('aria-expanded', open);
+    b.querySelector('.tog').textContent = open ? 'close' : 'open';
+  }));
 
-  // trace map
-  const trace=document.getElementById('trace');
-  trace.querySelectorAll('.track i').forEach((el,i)=>el.style.transitionDelay=(i*60)+'ms');
-  requestAnimationFrame(()=>setTimeout(()=>trace.classList.add('go'),150));
-  document.querySelectorAll('.span').forEach(s=>s.onclick=()=>document.getElementById(s.dataset.go).scrollIntoView());
+  const photo = document.getElementById('photo');
+  document.querySelectorAll('.photo-toggle button').forEach(b => b.addEventListener('click', () => {
+    photo.classList.toggle('natural', b.dataset.m === 'natural');
+    document.querySelectorAll('.photo-toggle button').forEach(x => x.classList.toggle('on', x === b));
+  }));
 
-  // reveal on scroll + active nav
-  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in');
-    document.querySelectorAll('nav.top a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)); }}),{threshold:.12});
-  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-
-  // projects expand
-  document.querySelectorAll('.proj-h').forEach(h=>h.onclick=()=>{ const p=h.parentElement; p.classList.toggle('open'); h.querySelector('.tog').textContent=p.classList.contains('open')?'[ − ]':'[ + ]'; });
-
-  // pipeline replay
-  document.querySelectorAll('.run').forEach(btn=>btn.onclick=e=>{
-    e.stopPropagation();
-    const nodes=[...btn.closest('.proj-b').querySelectorAll('.node')];
-    btn.disabled=true; btn.textContent='● running';
-    nodes.forEach(n=>n.classList.remove('lit','done'));
-    nodes.forEach((n,i)=>{
-      setTimeout(()=>{ n.classList.add('lit'); setTimeout(()=>{ n.classList.remove('lit'); n.classList.add('done'); },420); }, i*480);
-    });
-    setTimeout(()=>{ btn.disabled=false; btn.textContent='✓ 200 OK · replay'; }, nodes.length*480+450);
-  });
-
-  // command palette
-  const cmds=[
-    ['about','#about','01'],['stack / skills','#stack','02'],['experience','#experience','03'],['projects','#projects','04'],
-    ['capabilities','#focus','05'],['education','#education','06'],['contact','#contact','07'],
-    ['open github','https://github.com/SivaprasadAdda','↗'],['open linkedin','https://www.linkedin.com/in/shiva-prasad-adda-39696a207','↗'],
-    ['download resume','resume.pdf','↓'],['email me','mailto:sivaprasadadda@gmail.com','@'],
-    ['theme: signal','accent:signal','◐'],['theme: ion','accent:ion','◐'],['theme: copper','accent:copper','◐'],['theme: violet','accent:violet','◐']
-  ];
-  const pal=document.getElementById('pal'),pin=document.getElementById('palIn'),plist=document.getElementById('palList');
-  let sel=0,shown=cmds;
-  function render(){ plist.innerHTML=shown.map((c,i)=>`<li class="${i===sel?'sel':''}" data-i="${i}">${c[0]}<small>${c[2]}</small></li>`).join('');
-    plist.querySelectorAll('li').forEach(li=>li.onclick=()=>exec(shown[+li.dataset.i])); }
-  function openPal(){ pal.classList.add('on'); pin.value=''; shown=cmds; sel=0; render(); pin.focus(); }
-  function closePal(){ pal.classList.remove('on'); }
-  function exec(c){ closePal(); const t=c[1];
-    if(t.startsWith('#')) document.querySelector(t).scrollIntoView();
-    else if(t.startsWith('accent:')) setAccent(t.slice(7));
-    else if(t.startsWith('mailto:')) location.href=t;
-    else window.open(t,'_blank','noopener'); }
-  pin.oninput=()=>{ const q=pin.value.toLowerCase(); shown=cmds.filter(c=>c[0].includes(q)); sel=0; render(); };
-  document.getElementById('palBtn').onclick=openPal;
-  pal.onclick=e=>{ if(e.target===pal) closePal(); };
-  document.addEventListener('keydown',e=>{
-    if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){ e.preventDefault(); pal.classList.contains('on')?closePal():openPal(); return; }
-    if(!pal.classList.contains('on')) return;
-    if(e.key==='Escape') closePal();
-    else if(e.key==='ArrowDown'){ e.preventDefault(); sel=Math.min(sel+1,shown.length-1); render(); }
-    else if(e.key==='ArrowUp'){ e.preventDefault(); sel=Math.max(sel-1,0); render(); }
-    else if(e.key==='Enter'&&shown[sel]) exec(shown[sel]);
-  });
+  const links = [...document.querySelectorAll('.rail a')];
+  const spy = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('main section').forEach(s => spy.observe(s));
+}
 </script>
 </body>
 </html>
