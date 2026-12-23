@@ -140,6 +140,8 @@
   .steps { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--ink2); font-size: 12px; margin-bottom: 26px; }
   .steps span { padding: 5px 10px; border: 1px solid var(--hair2); }
   .steps i { font-style: normal; color: var(--ink3); }
+  .proj .shot { display: block; max-width: 720px; margin: 4px 0 24px; border: 1px solid var(--hair2); }
+  .proj .shot img { display: block; width: 100%; height: auto; }
   .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
   .cols h4 { font: 400 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink3); margin-bottom: 10px; }
   .cols li { font: 14.5px/1.65 var(--disp); color: var(--ink2); }
@@ -426,6 +428,44 @@ score  = <span class="k">0.6</span> * sim + <span class="k">0.4</span> * skills.
             </div>
           </div>
           <a class="src" href="https://github.com/SivaprasadAdda/AI-Resume-Screening" target="_blank" rel="noopener">source on GitHub ↗</a>
+        </div>
+      </article>
+      <article class="proj open">
+        <button type="button" aria-expanded="true">
+          <span class="no">04</span>
+          <span>
+            <h3>Ten Kilos, a home workout app for Android</h3>
+            <span class="one">A calm, simple training app for anyone with two 5 kg dumbbells. It picks the day's session, shows each move on video and keeps track of the work.</span>
+            <span class="meta">html · css · javascript · android · 3d-rendered video</span>
+          </span>
+          <span class="tog">close</span>
+        </button>
+        <div class="body">
+          <a class="shot" href="tenkilos.jpg" target="_blank"><img src="tenkilos.jpg" width="1500" height="1022" loading="lazy" alt="Three screens of the Ten Kilos app: today's session, a dumbbell curl with set counters, and the list of moves"></a>
+          <div class="nums">
+            <div><b>24</b><span>moves, each on video</span></div>
+            <div><b>40 min</b><span>daily session</span></div>
+            <div><b>6 MB</b><span>whole app, videos included</span></div>
+            <div><b>0</b><span>accounts or sign-ups</span></div>
+          </div>
+          <div class="cols">
+            <div>
+              <h4>How I built it</h4>
+              <ul>
+                <li>Wrote the app in plain HTML, CSS and JavaScript with no framework, packaged as an Android app.</li>
+                <li>Used short 3D-rendered loops for every move, with the working muscle shown in red.</li>
+                <li>Kept videos, fonts and data inside the app, so it works without internet.</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Design choices</h4>
+              <ul>
+                <li>The weight never changes, so the plan makes reps slower over seven weeks instead.</li>
+                <li>The rest timer runs on clock time, so it stays correct when the screen is off.</li>
+                <li>Workout history and notes stay on the phone.</li>
+              </ul>
+            </div>
+          </div>
         </div>
       </article>
     </section>
